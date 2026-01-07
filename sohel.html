@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Portfolio: All Tasks</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+            --text-color: #333;
+            --light-color: #f9f9f9;
+            --dark-color: #222;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --border-radius: 8px;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f5f7fa;
+            overflow-x: hidden;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header and Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--secondary-color);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 10px 5%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            padding: 8px 12px;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a i {
+            margin-right: 8px;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            padding: 20px 0 40px;
+        }
+
+        /* Task Selection */
+        .task-selector {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .task-btn {
+            padding: 12px 25px;
+            background-color: white;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+
+        .task-btn i {
+            margin-right: 10px;
+        }
+
+        .task-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .task-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Task Containers */
+        .task-container {
+            display: none;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .task-container.active {
+            display: block;
+        }
+
+        .task-title {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .task-title i {
+            margin-right: 15px;
+            color: var(--primary-color);
+        }
+
+        .task-description {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        /* Task 01: Navigation Demo */
+        .nav-demo {
+            margin-top: 20px;
+            border: 1px solid #eee;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        .demo-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #eee;
+            transition: var(--transition);
+        }
+
+        .demo-navbar.scrolled {
+            background-color: var(--secondary-color);
+        }
+
+        .demo-navbar.scrolled .demo-logo,
+        .demo-navbar.scrolled .demo-nav-links a {
+            color: white;
+        }
+
+        .demo-logo {
+            font-weight: 700;
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+        }
+
+        .demo-nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .demo-nav-links li {
+            margin-left: 20px;
+        }
+
+        .demo-nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .demo-nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .demo-nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .demo-nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .demo-navbar.scrolled .demo-nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .demo-navbar.scrolled .demo-nav-links a::after {
+            background-color: var(--accent-color);
+        }
+
+        .demo-content {
+            padding: 40px;
+            height: 400px;
+            overflow-y: auto;
+        }
+
+        .demo-section {
+            margin-bottom: 60px;
+        }
+
+        .demo-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .demo-section p {
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .demo-controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .demo-btn {
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .demo-btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Task 02: Stopwatch */
+        .stopwatch-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .stopwatch-display {
+            font-size: 4.5rem;
+            font-family: 'Courier New', monospace;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+            text-align: center;
+            background-color: #f8f9fa;
+            padding: 20px 40px;
+            border-radius: var(--border-radius);
+            border: 2px solid #eee;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .stopwatch-controls {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stopwatch-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 150px;
+        }
+
+        .stopwatch-btn i {
+            margin-right: 10px;
+        }
+
+        .start-btn {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .pause-btn {
+            background-color: var(--warning-color);
+            color: white;
+        }
+
+        .reset-btn {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .lap-btn {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .stopwatch-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .stopwatch-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .laps-container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .laps-title {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .laps-list {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #eee;
+            border-radius: var(--border-radius);
+            padding: 15px;
+        }
+
+        .lap-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+        }
+
+        .lap-item:last-child {
+            border-bottom: none;
+        }
+
+        .lap-number {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .lap-time {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        /* Task 03: Tic-Tac-Toe */
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .game-status {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 10px;
+            margin-bottom: 40px;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .cell {
+            aspect-ratio: 1;
+            background-color: white;
+            border: 3px solid var(--secondary-color);
+            border-radius: var(--border-radius);
+            font-size: 4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cell:hover {
+            background-color: #f8f9fa;
+        }
+
+        .cell.x {
+            color: var(--primary-color);
+        }
+
+        .cell.o {
+            color: var(--accent-color);
+        }
+
+        .game-controls {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .game-btn {
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 150px;
+        }
+
+        .game-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .game-btn.reset {
+            background-color: var(--accent-color);
+        }
+
+        .players-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .player {
+            text-align: center;
+            padding: 15px 30px;
+            border-radius: var(--border-radius);
+            background-color: #f8f9fa;
+            min-width: 200px;
+        }
+
+        .player.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .player-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .player-symbol {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .player.x .player-symbol {
+            color: var(--primary-color);
+        }
+
+        .player.o .player-symbol {
+            color: var(--accent-color);
+        }
+
+        .player.active.x {
+            border: 3px solid var(--primary-color);
+        }
+
+        .player.active.o {
+            border: 3px solid var(--accent-color);
+        }
+
+        /* Task 05: Weather App */
+        .weather-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .weather-search {
+            display: flex;
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .weather-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid var(--primary-color);
+            border-radius: var(--border-radius) 0 0 var(--border-radius);
+            font-size: 1.1rem;
+        }
+
+        .weather-search-btn {
+            padding: 15px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .weather-search-btn:hover {
+            background-color: var(--secondary-color);
+        }
+
+        .weather-current {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .weather-location {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .weather-datetime {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .weather-main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .weather-icon {
+            font-size: 5rem;
+            margin-right: 20px;
+        }
+
+        .weather-temp {
+            font-size: 4rem;
+            font-weight: 700;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .weather-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+        }
+
+        .weather-card i {
+            font-size: 2.5rem;
+            margin-right: 20px;
+            color: var(--primary-color);
+        }
+
+        .weather-card h4 {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .weather-card p {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .weather-forecast {
+            width: 100%;
+            max-width: 800px;
+            margin-top: 40px;
+        }
+
+        .forecast-title {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .forecast-days {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .forecast-day {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .forecast-day-name {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .forecast-day-icon {
+            font-size: 2rem;
+            margin: 10px 0;
+            color: var(--primary-color);
+        }
+
+        .forecast-day-temp {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            text-align: center;
+            padding: 30px 5%;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .social-icons {
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--secondary-color);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .nav-links a {
+                font-size: 1.2rem;
+                padding: 12px 20px;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+
+            .stopwatch-display {
+                font-size: 3.5rem;
+            }
+
+            .weather-main {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .weather-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .task-title {
+                font-size: 1.7rem;
+            }
+            
+            .stopwatch-display {
+                font-size: 3rem;
+                padding: 15px 25px;
+            }
+
+            .stopwatch-btn {
+                min-width: 130px;
+                padding: 12px 20px;
+            }
+
+            .cell {
+                font-size: 3rem;
+            }
+
+            .game-board {
+                max-width: 350px;
+            }
+
+            .weather-temp {
+                font-size: 3rem;
+            }
+
+            .weather-location {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .task-btn {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+
+            .task-container {
+                padding: 20px 15px;
+            }
+
+            .stopwatch-display {
+                font-size: 2.5rem;
+            }
+
+            .stopwatch-controls {
+                gap: 10px;
+            }
+
+            .stopwatch-btn {
+                min-width: 120px;
+                padding: 10px 15px;
+                font-size: 1rem;
+            }
+
+            .game-board {
+                max-width: 300px;
+            }
+
+            .cell {
+                font-size: 2.5rem;
+            }
+
+            .players-info {
+                gap: 15px;
+            }
+
+            .player {
+                min-width: 150px;
+                padding: 12px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">
+                <i class="fas fa-code"></i>
+                Dev<span>Portfolio</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#task1" class="active"><i class="fas fa-bars"></i> Navigation</a></li>
+                <li><a href="#task2"><i class="fas fa-stopwatch"></i> Stopwatch</a></li>
+                <li><a href="#task3"><i class="fas fa-gamepad"></i> Tic-Tac-Toe</a></li>
+                <li><a href="#task5"><i class="fas fa-cloud-sun"></i> Weather</a></li>
+            </ul>
+            
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Task Selector Buttons -->
+        <div class="task-selector">
+            <button class="task-btn active" data-task="task1">
+                <i class="fas fa-bars"></i> Task 01: Navigation
+            </button>
+            <button class="task-btn" data-task="task2">
+                <i class="fas fa-stopwatch"></i> Task 02: Stopwatch
+            </button>
+            <button class="task-btn" data-task="task3">
+                <i class="fas fa-gamepad"></i> Task 03: Tic-Tac-Toe
+            </button>
+            <button class="task-btn" data-task="task5">
+                <i class="fas fa-cloud-sun"></i> Task 05: Weather
+            </button>
+        </div>
+
+        <!-- Task 01: Responsive Navigation -->
+        <div class="task-container active" id="task1">
+            <h2 class="task-title"><i class="fas fa-bars"></i> Responsive Navigation Menu</h2>
+            <p class="task-description">
+                Create an interactive navigation menu that changes color or style when scrolled or when hovering over a menu item. 
+                The navigation menu has a fixed position and is visible on all pages.
+            </p>
+            
+            <!-- Navigation Demo -->
+            <div class="nav-demo">
+                <div class="demo-navbar" id="demoNavbar">
+                    <div class="demo-logo">DemoNav</div>
+                    <ul class="demo-nav-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#portfolio">Portfolio</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="demo-content" id="demoContent">
+                    <div class="demo-section" id="home">
+                        <h3>Home Section</h3>
+                        <p>This is a demonstration of a navigation menu that changes style on scroll. Try scrolling this content area to see the effect.</p>
+                        <p>You can also hover over the menu items to see the hover effect. The navigation bar will change its background color when you scroll down.</p>
+                    </div>
+                    
+                    <div class="demo-section" id="about">
+                        <h3>About Section</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+                        <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    </div>
+                    
+                    <div class="demo-section" id="services">
+                        <h3>Services Section</h3>
+                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                        <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    </div>
+                    
+                    <div class="demo-section" id="portfolio">
+                        <h3>Portfolio Section</h3>
+                        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+                        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.</p>
+                    </div>
+                    
+                    <div class="demo-section" id="contact">
+                        <h3>Contact Section</h3>
+                        <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque.</p>
+                        <p>Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi.</p>
+                    </div>
+                </div>
+                
+                <div class="demo-controls">
+                    <button class="demo-btn" id="scrollToTop">Scroll to Top</button>
+                    <button class="demo-btn" id="scrollToBottom">Scroll to Bottom</button>
+                    <button class="demo-btn" id="toggleNavColor">Toggle Nav Color</button>
+                    <button class="demo-btn" id="resetNav">Reset Navigation</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task 02: Stopwatch -->
+        <div class="task-container" id="task2">
+            <h2 class="task-title"><i class="fas fa-stopwatch"></i> Stopwatch Web Application</h2>
+            <p class="task-description">
+                Build a stopwatch web application with functions for starting, pausing, and resetting the stopwatch, 
+                as well as tracking and displaying lap times.
+            </p>
+            
+            <div class="stopwatch-container">
+                <div class="stopwatch-display" id="stopwatchDisplay">00:00:00.00</div>
+                
+                <div class="stopwatch-controls">
+                    <button class="stopwatch-btn start-btn" id="startBtn">
+                        <i class="fas fa-play"></i> Start
+                    </button>
+                    <button class="stopwatch-btn pause-btn" id="pauseBtn" disabled>
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button class="stopwatch-btn reset-btn" id="resetBtn" disabled>
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                    <button class="stopwatch-btn lap-btn" id="lapBtn" disabled>
+                        <i class="fas fa-flag"></i> Lap
+                    </button>
+                </div>
+                
+                <div class="laps-container">
+                    <h3 class="laps-title">Lap Times</h3>
+                    <div class="laps-list" id="lapsList">
+                        <!-- Lap times will be added here -->
+                        <div class="lap-item">
+                            <span class="lap-number">No laps recorded yet</span>
+                            <span class="lap-time">--:--:--.--</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task 03: Tic-Tac-Toe -->
+        <div class="task-container" id="task3">
+            <h2 class="task-title"><i class="fas fa-gamepad"></i> Tic-Tac-Toe Web Application</h2>
+            <p class="task-description">
+                Build a tic-tac-toe web application with functions to handle user clicks, track game state, 
+                and check for winning conditions. Play against another player.
+            </p>
+            
+            <div class="game-container">
+                <div class="game-header">
+                    <div class="game-status" id="gameStatus">Player X's Turn</div>
+                    
+                    <div class="players-info">
+                        <div class="player x active" id="playerX">
+                            <div class="player-name">Player X</div>
+                            <div class="player-symbol">X</div>
+                            <div class="player-score">Wins: <span id="scoreX">0</span></div>
+                        </div>
+                        
+                        <div class="player o" id="playerO">
+                            <div class="player-name">Player O</div>
+                            <div class="player-symbol">O</div>
+                            <div class="player-score">Wins: <span id="scoreO">0</span></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-board" id="gameBoard">
+                    <!-- Cells will be generated by JavaScript -->
+                </div>
+                
+                <div class="game-controls">
+                    <button class="game-btn" id="newGameBtn">
+                        <i class="fas fa-plus-circle"></i> New Game
+                    </button>
+                    <button class="game-btn reset" id="resetGameBtn">
+                        <i class="fas fa-redo"></i> Reset Score
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task 05: Weather App -->
+        <div class="task-container" id="task5">
+            <h2 class="task-title"><i class="fas fa-cloud-sun"></i> Weather App</h2>
+            <p class="task-description">
+                Build a web page that fetches weather data from a weather API based on the user's location or a user-inputted location. 
+                Display the current weather conditions, temperature, and other relevant information.
+            </p>
+            
+            <div class="weather-container">
+                <div class="weather-search">
+                    <input type="text" class="weather-input" id="weatherInput" placeholder="Enter city name (e.g., London, New York, Tokyo)">
+                    <button class="weather-search-btn" id="weatherSearchBtn">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+                
+                <div class="weather-current" id="weatherCurrent">
+                    <div class="weather-location" id="weatherLocation">Loading your location...</div>
+                    <div class="weather-datetime" id="weatherDatetime">-- --, ---- --:-- --</div>
+                    
+                    <div class="weather-main">
+                        <div class="weather-icon" id="weatherIcon">
+                            <i class="fas fa-sun"></i>
+                        </div>
+                        <div class="weather-temp" id="weatherTemp">--°C</div>
+                    </div>
+                    
+                    <div class="weather-description" id="weatherDescription">--</div>
+                </div>
+                
+                <div class="weather-details" id="weatherDetails">
+                    <!-- Weather details will be populated by JavaScript -->
+                </div>
+                
+                <div class="weather-forecast" id="weatherForecast">
+                    <h3 class="forecast-title">5-Day Forecast</h3>
+                    <div class="forecast-days" id="forecastDays">
+                        <!-- Forecast will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-codepen"></i></a>
+            </div>
+            
+            <p class="copyright">© 2023 Dev Portfolio | All Tasks Completed</p>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // Global Variables and Initialization
+        // ============================================
+        
+        // Task switching functionality
+        const taskButtons = document.querySelectorAll('.task-btn');
+        const taskContainers = document.querySelectorAll('.task-container');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinksContainer = document.querySelector('.nav-links');
+        
+        // ============================================
+        // Task 01: Responsive Navigation
+        // ============================================
+        
+        const demoNavbar = document.getElementById('demoNavbar');
+        const demoContent = document.getElementById('demoContent');
+        const demoNavLinks = document.querySelectorAll('.demo-nav-links a');
+        
+        // Demo navbar scroll effect
+        demoContent.addEventListener('scroll', function() {
+            if (demoContent.scrollTop > 50) {
+                demoNavbar.classList.add('scrolled');
+            } else {
+                demoNavbar.classList.remove('scrolled');
+            }
+            
+            // Highlight current section in demo nav
+            const demoSections = document.querySelectorAll('.demo-section');
+            let currentDemoSection = '';
+            
+            demoSections.forEach(section => {
+                const sectionTop = section.offsetTop - demoContent.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (demoContent.scrollTop >= (sectionTop - 100)) {
+                    currentDemoSection = section.getAttribute('id');
+                }
+            });
+            
+            demoNavLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === currentDemoSection) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Demo controls
+        document.getElementById('scrollToTop').addEventListener('click', function() {
+            demoContent.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        document.getElementById('scrollToBottom').addEventListener('click', function() {
+            demoContent.scrollTo({
+                top: demoContent.scrollHeight,
+                behavior: 'smooth'
+            });
+        });
+        
+        document.getElementById('toggleNavColor').addEventListener('click', function() {
+            demoNavbar.classList.toggle('scrolled');
+        });
+        
+        document.getElementById('resetNav').addEventListener('click', function() {
+            demoNavbar.classList.remove('scrolled');
+            demoContent.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            
+            demoNavLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Highlight home link
+            document.querySelector('.demo-nav-links a[href="#home"]').classList.add('active');
+        });
+        
+        // Demo nav smooth scrolling
+        demoNavLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    demoContent.scrollTo({
+                        top: targetElement.offsetTop - demoContent.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ============================================
+        // Task 02: Stopwatch
+        // ============================================
+        
+        // Stopwatch variables
+        let stopwatchInterval;
+        let stopwatchTime = 0; // Time in milliseconds
+        let stopwatchRunning = false;
+        let lapCount = 0;
+        
+        // Stopwatch elements
+        const stopwatchDisplay = document.getElementById('stopwatchDisplay');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const lapBtn = document.getElementById('lapBtn');
+        const lapsList = document.getElementById('lapsList');
+        
+        // Format time to display as HH:MM:SS.mm
+        function formatTime(ms) {
+            const hours = Math.floor(ms / 3600000);
+            const minutes = Math.floor((ms % 3600000) / 60000);
+            const seconds = Math.floor((ms % 60000) / 1000);
+            const milliseconds = Math.floor((ms % 1000) / 10);
+            
+            return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}.${milliseconds.toString().padStart(2, '0')}`;
+        }
+        
+        // Update the stopwatch display
+        function updateStopwatchDisplay() {
+            stopwatchDisplay.textContent = formatTime(stopwatchTime);
+        }
+        
+        // Start the stopwatch
+        function startStopwatch() {
+            if (!stopwatchRunning) {
+                const startTime = Date.now() - stopwatchTime;
+                
+                stopwatchInterval = setInterval(() => {
+                    stopwatchTime = Date.now() - startTime;
+                    updateStopwatchDisplay();
+                }, 10);
+                
+                stopwatchRunning = true;
+                
+                // Update button states
+                startBtn.disabled = true;
+                pauseBtn.disabled = false;
+                resetBtn.disabled = false;
+                lapBtn.disabled = false;
+                
+                startBtn.innerHTML = '<i class="fas fa-play"></i> Running';
+                pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+            }
+        }
+        
+        // Pause the stopwatch
+        function pauseStopwatch() {
+            if (stopwatchRunning) {
+                clearInterval(stopwatchInterval);
+                stopwatchRunning = false;
+                
+                // Update button states
+                startBtn.disabled = false;
+                pauseBtn.disabled = true;
+                
+                startBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+                pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Paused';
+            }
+        }
+        
+        // Reset the stopwatch
+        function resetStopwatch() {
+            clearInterval(stopwatchInterval);
+            stopwatchTime = 0;
+            stopwatchRunning = false;
+            lapCount = 0;
+            
+            // Update display
+            updateStopwatchDisplay();
+            
+            // Clear laps list
+            lapsList.innerHTML = '<div class="lap-item"><span class="lap-number">No laps recorded yet</span><span class="lap-time">--:--:--.--</span></div>';
+            
+            // Update button states
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            resetBtn.disabled = true;
+            lapBtn.disabled = true;
+            
+            startBtn.innerHTML = '<i class="fas fa-play"></i> Start';
+            pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+        }
+        
+        // Record a lap time
+        function recordLap() {
+            if (stopwatchRunning) {
+                lapCount++;
+                
+                // Create new lap item
+                const lapItem = document.createElement('div');
+                lapItem.className = 'lap-item';
+                
+                const lapNumber = document.createElement('span');
+                lapNumber.className = 'lap-number';
+                lapNumber.textContent = `Lap ${lapCount}`;
+                
+                const lapTime = document.createElement('span');
+                lapTime.className = 'lap-time';
+                lapTime.textContent = formatTime(stopwatchTime);
+                
+                lapItem.appendChild(lapNumber);
+                lapItem.appendChild(lapTime);
+                
+                // Add to the top of the list
+                if (lapsList.firstChild.textContent.includes('No laps')) {
+                    lapsList.innerHTML = '';
+                }
+                
+                lapsList.prepend(lapItem);
+                
+                // Limit to 10 laps
+                const lapItems = lapsList.querySelectorAll('.lap-item');
+                if (lapItems.length > 10) {
+                    lapsList.removeChild(lapItems[lapItems.length - 1]);
+                }
+            }
+        }
+        
+        // Event listeners for stopwatch
+        startBtn.addEventListener('click', startStopwatch);
+        pauseBtn.addEventListener('click', pauseStopwatch);
+        resetBtn.addEventListener('click', resetStopwatch);
+        lapBtn.addEventListener('click', recordLap);
+        
+        // ============================================
+        // Task 03: Tic-Tac-Toe
+        // ============================================
+        
+        // Tic-Tac-Toe variables
+        let currentPlayer = 'X';
+        let gameBoardState = ['', '', '', '', '', '', '', '', ''];
+        let gameActive = true;
+        let scoreX = 0;
+        let scoreO = 0;
+        
+        // Tic-Tac-Toe elements
+        const gameBoard = document.getElementById('gameBoard');
+        const gameStatus = document.getElementById('gameStatus');
+        const playerX = document.getElementById('playerX');
+        const playerO = document.getElementById('playerO');
+        const scoreXElement = document.getElementById('scoreX');
+        const scoreOElement = document.getElementById('scoreO');
+        const newGameBtn = document.getElementById('newGameBtn');
+        const resetGameBtn = document.getElementById('resetGameBtn');
+        
+        // Winning combinations
+        const winningConditions = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columns
+            [0, 4, 8], [2, 4, 6]             // Diagonals
+        ];
+        
+        // Create the game board cells
+        function createGameBoard() {
+            gameBoard.innerHTML = '';
+            
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.setAttribute('data-index', i);
+                cell.addEventListener('click', handleCellClick);
+                gameBoard.appendChild(cell);
+            }
+        }
+        
+        // Handle cell click
+        function handleCellClick(e) {
+            const clickedCell = e.target;
+            const cellIndex = parseInt(clickedCell.getAttribute('data-index'));
+            
+            // Check if cell is already occupied or game is not active
+            if (gameBoardState[cellIndex] !== '' || !gameActive) {
+                return;
+            }
+            
+            // Update cell and game state
+            gameBoardState[cellIndex] = currentPlayer;
+            clickedCell.textContent = currentPlayer;
+            clickedCell.classList.add(currentPlayer.toLowerCase());
+            
+            // Check for win or draw
+            checkGameResult();
+        }
+        
+        // Check game result
+        function checkGameResult() {
+            let roundWon = false;
+            
+            // Check all winning conditions
+            for (let i = 0; i < winningConditions.length; i++) {
+                const [a, b, c] = winningConditions[i];
+                
+                if (gameBoardState[a] && 
+                    gameBoardState[a] === gameBoardState[b] && 
+                    gameBoardState[a] === gameBoardState[c]) {
+                    roundWon = true;
+                    break;
+                }
+            }
+            
+            // If a player wins
+            if (roundWon) {
+                gameActive = false;
+                gameStatus.textContent = `Player ${currentPlayer} Wins!`;
+                
+                // Update score
+                if (currentPlayer === 'X') {
+                    scoreX++;
+                    scoreXElement.textContent = scoreX;
+                } else {
+                    scoreO++;
+                    scoreOElement.textContent = scoreO;
+                }
+                
+                return;
+            }
+            
+            // Check for draw
+            const roundDraw = !gameBoardState.includes('');
+            if (roundDraw) {
+                gameActive = false;
+                gameStatus.textContent = 'Game Ended in a Draw!';
+                return;
+            }
+            
+            // Switch player
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            gameStatus.textContent = `Player ${currentPlayer}'s Turn`;
+            
+            // Update active player indicator
+            if (currentPlayer === 'X') {
+                playerX.classList.add('active');
+                playerO.classList.remove('active');
+            } else {
+                playerX.classList.remove('active');
+                playerO.classList.add('active');
+            }
+        }
+        
+        // Start a new game
+        function newGame() {
+            currentPlayer = 'X';
+            gameBoardState = ['', '', '', '', '', '', '', '', ''];
+            gameActive = true;
+            
+            // Reset board display
+            const cells = document.querySelectorAll('.cell');
+            cells.forEach(cell => {
+                cell.textContent = '';
+                cell.classList.remove('x', 'o');
+            });
+            
+            // Update status and player indicator
+            gameStatus.textContent = `Player ${currentPlayer}'s Turn`;
+            playerX.classList.add('active');
+            playerO.classList.remove('active');
+        }
+        
+        // Reset the game score
+        function resetGameScore() {
+            scoreX = 0;
+            scoreO = 0;
+            scoreXElement.textContent = '0';
+            scoreOElement.textContent = '0';
+            newGame();
+        }
+        
+        // Event listeners for Tic-Tac-Toe
+        newGameBtn.addEventListener('click', newGame);
+        resetGameBtn.addEventListener('click', resetGameScore);
+        
+        // Initialize the game board
+        createGameBoard();
+        
+        // ============================================
+        // Task 05: Weather App
+        // ============================================
+        
+        // Weather app variables
+        const weatherInput = document.getElementById('weatherInput');
+        const weatherSearchBtn = document.getElementById('weatherSearchBtn');
+        const weatherLocation = document.getElementById('weatherLocation');
+        const weatherDatetime = document.getElementById('weatherDatetime');
+        const weatherIcon = document.getElementById('weatherIcon');
+        const weatherTemp = document.getElementById('weatherTemp');
+        const weatherDescription = document.getElementById('weatherDescription');
+        const weatherDetails = document.getElementById('weatherDetails');
+        const forecastDays = document.getElementById('forecastDays');
+        
+        // Mock weather data (in a real app, you would use an API like OpenWeatherMap)
+        const mockWeatherData = {
+            "London": {
+                location: "London, UK",
+                temp: 18,
+                description: "Partly Cloudy",
+                icon: "cloud-sun",
+                humidity: 65,
+                wind: 12,
+                pressure: 1013,
+                feelsLike: 17,
+                forecast: [
+                    { day: "Mon", temp: 19, icon: "sun" },
+                    { day: "Tue", temp: 20, icon: "sun" },
+                    { day: "Wed", temp: 17, icon: "cloud" },
+                    { day: "Thu", temp: 16, icon: "cloud-rain" },
+                    { day: "Fri", temp: 18, icon: "cloud-sun" }
+                ]
+            },
+            "New York": {
+                location: "New York, USA",
+                temp: 22,
+                description: "Sunny",
+                icon: "sun",
+                humidity: 55,
+                wind: 8,
+                pressure: 1015,
+                feelsLike: 23,
+                forecast: [
+                    { day: "Mon", temp: 23, icon: "sun" },
+                    { day: "Tue", temp: 24, icon: "sun" },
+                    { day: "Wed", temp: 21, icon: "cloud-sun" },
+                    { day: "Thu", temp: 20, icon: "cloud" },
+                    { day: "Fri", temp: 22, icon: "sun" }
+                ]
+            },
+            "Tokyo": {
+                location: "Tokyo, Japan",
+                temp: 25,
+                description: "Clear",
+                icon: "sun",
+                humidity: 60,
+                wind: 5,
+                pressure: 1012,
+                feelsLike: 26,
+                forecast: [
+                    { day: "Mon", temp: 26, icon: "sun" },
+                    { day: "Tue", temp: 27, icon: "sun" },
+                    { day: "Wed", temp: 24, icon: "cloud-sun" },
+                    { day: "Thu", temp: 23, icon: "cloud" },
+                    { day: "Fri", temp: 25, icon: "sun" }
+                ]
+            },
+            "Sydney": {
+                location: "Sydney, Australia",
+                temp: 20,
+                description: "Cloudy",
+                icon: "cloud",
+                humidity: 70,
+                wind: 15,
+                pressure: 1010,
+                feelsLike: 19,
+                forecast: [
+                    { day: "Mon", temp: 21, icon: "cloud-sun" },
+                    { day: "Tue", temp: 22, icon: "sun" },
+                    { day: "Wed", temp: 19, icon: "cloud-rain" },
+                    { day: "Thu", temp: 18, icon: "cloud" },
+                    { day: "Fri", temp: 20, icon: "cloud-sun" }
+                ]
+            },
+            "Paris": {
+                location: "Paris, France",
+                temp: 16,
+                description: "Light Rain",
+                icon: "cloud-rain",
+                humidity: 75,
+                wind: 10,
+                pressure: 1014,
+                feelsLike: 15,
+                forecast: [
+                    { day: "Mon", temp: 17, icon: "cloud-sun" },
+                    { day: "Tue", temp: 18, icon: "sun" },
+                    { day: "Wed", temp: 15, icon: "cloud-rain" },
+                    { day: "Thu", temp: 14, icon: "cloud" },
+                    { day: "Fri", temp: 16, icon: "cloud-sun" }
+                ]
+            }
+        };
+        
+        // Get current date and time
+        function getCurrentDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            return now.toLocaleDateString('en-US', options);
+        }
+        
+        // Get weather icon based on condition
+        function getWeatherIcon(iconName) {
+            const iconMap = {
+                'sun': 'fas fa-sun',
+                'cloud': 'fas fa-cloud',
+                'cloud-sun': 'fas fa-cloud-sun',
+                'cloud-rain': 'fas fa-cloud-rain',
+                'cloud-showers-heavy': 'fas fa-cloud-showers-heavy',
+                'bolt': 'fas fa-bolt',
+                'snowflake': 'fas fa-snowflake',
+                'smog': 'fas fa-smog'
+            };
+            
+            return iconMap[iconName] || 'fas fa-sun';
+        }
+        
+        // Display weather data
+        function displayWeatherData(city) {
+            const weatherData = mockWeatherData[city];
+            
+            if (!weatherData) {
+                weatherLocation.textContent = "City not found";
+                weatherDatetime.textContent = getCurrentDateTime();
+                weatherIcon.innerHTML = '<i class="fas fa-question-circle"></i>';
+                weatherTemp.textContent = '--°C';
+                weatherDescription.textContent = 'No data available';
+                return;
+            }
+            
+            // Update current weather
+            weatherLocation.textContent = weatherData.location;
+            weatherDatetime.textContent = getCurrentDateTime();
+            weatherIcon.innerHTML = `<i class="${getWeatherIcon(weatherData.icon)}"></i>`;
+            weatherTemp.textContent = `${weatherData.temp}°C`;
+            weatherDescription.textContent = weatherData.description;
+            
+            // Update weather details
+            weatherDetails.innerHTML = `
+                <div class="weather-card">
+                    <i class="fas fa-tint"></i>
+                    <div>
+                        <h4>Humidity</h4>
+                        <p>${weatherData.humidity}%</p>
+                    </div>
+                </div>
+                <div class="weather-card">
+                    <i class="fas fa-wind"></i>
+                    <div>
+                        <h4>Wind Speed</h4>
+                        <p>${weatherData.wind} km/h</p>
+                    </div>
+                </div>
+                <div class="weather-card">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <div>
+                        <h4>Pressure</h4>
+                        <p>${weatherData.pressure} hPa</p>
+                    </div>
+                </div>
+                <div class="weather-card">
+                    <i class="fas fa-temperature-high"></i>
+                    <div>
+                        <h4>Feels Like</h4>
+                        <p>${weatherData.feelsLike}°C</p>
+                    </div>
+                </div>
+            `;
+            
+            // Update forecast
+            forecastDays.innerHTML = '';
+            weatherData.forecast.forEach(day => {
+                const forecastDay = document.createElement('div');
+                forecastDay.className = 'forecast-day';
+                
+                forecastDay.innerHTML = `
+                    <div class="forecast-day-name">${day.day}</div>
+                    <div class="forecast-day-icon"><i class="${getWeatherIcon(day.icon)}"></i></div>
+                    <div class="forecast-day-temp">${day.temp}°C</div>
+                `;
+                
+                forecastDays.appendChild(forecastDay);
+            });
+        }
+        
+        // Search for weather
+        function searchWeather() {
+            const city = weatherInput.value.trim();
+            
+            if (city) {
+                displayWeatherData(city);
+                weatherInput.value = '';
+            } else {
+                alert('Please enter a city name');
+            }
+        }
+        
+        // Event listeners for weather app
+        weatherSearchBtn.addEventListener('click', searchWeather);
+        weatherInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchWeather();
+            }
+        });
+        
+        // Initialize with default city
+        displayWeatherData('London');
+        
+        // ============================================
+        // Global Navigation and Task Switching
+        // ============================================
+        
+        // Switch between tasks
+        function switchTask(taskId) {
+            // Hide all task containers
+            taskContainers.forEach(container => {
+                container.classList.remove('active');
+            });
+            
+            // Show selected task container
+            const selectedTask = document.getElementById(taskId);
+            if (selectedTask) {
+                selectedTask.classList.add('active');
+            }
+            
+            // Update task buttons
+            taskButtons.forEach(button => {
+                if (button.getAttribute('data-task') === taskId) {
+                    button.classList.add('active');
+                } else {
+                    button.classList.remove('active');
+                }
+            });
+            
+            // Update nav links
+            navLinks.forEach(link => {
+                if (link.getAttribute('href').substring(1) === taskId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // Close mobile menu if open
+            if (navLinksContainer.classList.contains('active')) {
+                navLinksContainer.classList.remove('active');
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            }
+        }
+        
+        // Task button click handlers
+        taskButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const taskId = this.getAttribute('data-task');
+                switchTask(taskId);
+            });
+        });
+        
+        // Nav link click handlers
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const taskId = this.getAttribute('href').substring(1);
+                switchTask(taskId);
+            });
+        });
+        
+        // Mobile menu toggle
+        menuToggle.addEventListener('click', function() {
+            navLinksContainer.classList.toggle('active');
+            this.innerHTML = navLinksContainer.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Main navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Initialize with first task
+        switchTask('task1');
+        
+        // Update date and time for weather app every minute
+        setInterval(() => {
+            if (document.getElementById('task5').classList.contains('active')) {
+                const datetimeElement = document.getElementById('weatherDatetime');
+                if (!datetimeElement.textContent.includes('--')) {
+                    datetimeElement.textContent = getCurrentDateTime();
+                }
+            }
+        }, 60000);
+    </script>
+</body>
+</html>
